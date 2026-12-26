@@ -27,7 +27,7 @@ a, button, summary { transition: color .2s, background-color .2s, box-shadow .2s
 header, nav, nav a, .brand, #language, .app-picker, footer, footer a, .identity, .links, .button, .text-link, .views, .search, .examples, .preview-bar, .preview-foot { display: flex; align-items: center; }
 header { height: var(--nav); position: relative; z-index: 2; border-bottom: 1px solid #26272a17; }
 .brand img { display: block; width: clamp(142px, 12vw, 178px); height: auto; transform: translateY(5%); }
-.app-picker { gap: clamp(18px, 1.85vw, 32px); margin-left: clamp(32px, 3.2vw, 62px); white-space: nowrap; height: 100%; }
+.app-picker { gap: clamp(23px, 2.6vw, 42px); margin-left: clamp(45px, 5.3vw, 82px); white-space: nowrap; height: 100%; }
 .app-picker button { font-size: 15px; position: relative; color: #686b72; height: 100%; font-weight: 520; letter-spacing: -.012em; }
 .app-picker [aria-pressed=true] { color: var(--ink); }
 .app-picker [aria-pressed=true]::after { content: ""; position: absolute; left: 0; right: 0; height: 3px; bottom: -1px; border-radius: 2px; background: var(--orange); }
@@ -72,9 +72,11 @@ article {
 .text-link { width: fit-content; font-size: 15px; }
 .text-link .ico { width: 17px; transition: transform .18s; }
 .requirements { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; font-size: 13px; color: #62656a; line-height: 1.6; margin-top: 19px; }
-.requirements a { color: #44484e; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #a2a5aa; }
-.requirements a::before { content: ""; display: inline-block; width: 1px; height: 12px; margin: 0 13px; background: #cdd0d3; vertical-align: middle; }
-.requirements span + span { width: 100%; }
+.requirements > span + span { width: 100%; }
+.classic-download { display: flex; align-items: center; flex-wrap: wrap; gap: 0 10px; width: fit-content; margin-top: 4px; padding-block: 4px; }
+.classic-download > span:first-child { display: inline-flex; align-items: center; gap: 4px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #a2a5aa; font-weight: 550; }
+.classic-download.selected > span:first-child, .classic-download:hover > span:first-child { color: #b53302; text-decoration-color: currentColor; }
+#heybuds .requirements { display: grid; }
 
 /* Anchor the photo to the app, then fade it into the page behind the copy. */
 .stage {
@@ -204,9 +206,6 @@ dialog::backdrop { background: #0a0c1285; backdrop-filter: blur(7px); }
   .examples button:hover, #more:hover, #close:hover { background: #e1e3e8; }
 }
 
-@media (max-width: 1240px) {
-  .long-name { display: none; }
-}
 @media (max-width: 1160px) {
   :root { --gutter: 4.8vw; }
   .brand img { width: 135px; }
@@ -233,7 +232,6 @@ dialog::backdrop { background: #0a0c1285; backdrop-filter: blur(7px); }
   #language { margin-left: 18px; }
   #language::before { display: none; }
   .requirements { display: grid; }
-  .requirements a::before { display: none; }
   .finder, .faq { grid-template-columns: 36% 1fr; gap: 6%; }
   .links { gap: 14px; }
   .button { font-size: 14px; gap: 7px; padding: 13px 16px; }
@@ -263,7 +261,6 @@ dialog::backdrop { background: #0a0c1285; backdrop-filter: blur(7px); }
   nav a { padding-block: 10px; }
   .app-picker { order: 5; width: 100%; justify-content: space-between; margin: 0; height: 48px; }
   .app-picker button { font-size: 15px; }
-  .long-name { display: inline; }
   .showcase { --space: 24px; padding-bottom: 40px; }
   article { display: flex; flex-direction: column; align-items: stretch; text-align: center; }
   article:not([hidden]) + article:not([hidden]) { margin-top: 30px; }
@@ -289,7 +286,7 @@ dialog::backdrop { background: #0a0c1285; backdrop-filter: blur(7px); }
   .links { order: 2; margin-top: 20px; justify-content: center; gap: 22px; }
   .button { font-size: 15px; padding: 13px 20px; }
   .requirements { order: 3; display: flex; justify-content: center; font-size: 13px; margin-top: 14px; }
-  .requirements a::before { display: inline-block; margin-inline: 10px; }
+  .classic-download { justify-content: center; }
   .intro, :lang(zh) .intro { order: 4; max-width: 430px; margin: 16px auto 0; text-wrap: balance; font-size: 15px; }
   .block { padding-block: 48px; }
   .finder, .faq { display: block; }
@@ -297,11 +294,11 @@ dialog::backdrop { background: #0a0c1285; backdrop-filter: blur(7px); }
   .finder p { max-width: none; }
   .finder .text-link { margin: 16px 14px 0 0; font-size: 14px; }
   .examples button, #more { padding: 7px 13px; font-size: 13px; }
-  footer { gap: 16px; flex-wrap: wrap; padding-block: 22px; }
+  footer .brand { width: 100%; }
+  footer { gap: 0 16px; flex-wrap: wrap; padding-block: 22px; }
   footer a:not(.brand) { font-size: 13px; }
 }
 @media (max-width: 540px) {
-  .long-name { display: none; }
   .app-picker { gap: 8px; }
 }
 @media (max-width: 505px) {
@@ -311,7 +308,6 @@ dialog::backdrop { background: #0a0c1285; backdrop-filter: blur(7px); }
   .headline span:first-child { display: block; }
   :lang(zh) .headline span:first-child { display: inline; }
   .requirements { display: grid; }
-  .requirements a::before { display: none; }
   .links { gap: 18px; }
 }
 @media (max-width: 380px) {
@@ -321,7 +317,6 @@ dialog::backdrop { background: #0a0c1285; backdrop-filter: blur(7px); }
   .links { gap: 14px; }
   .examples { gap: 6px; }
   .examples button { padding-inline: 10px; }
-  footer .brand { width: 100%; }
   #results a { font-size: 13px; }
   #results a img { display: none; }
   dialog { padding: 14px; }
@@ -346,7 +341,6 @@ dialog::backdrop { background: #0a0c1285; backdrop-filter: blur(7px); }
   header .brand img { width: 110px; }
   header { height: var(--nav); flex-wrap: nowrap; padding-top: 0; }
   .app-picker { order: 0; width: auto; margin: 0 auto; gap: 12px; height: 100%; }
-  .long-name { display: none; }
   .app-picker button { font-size: 13px; }
   .showcase { --space: 12px; }
   article { display: grid; grid-template-columns: 46% 51%; align-items: center; text-align: left; }
@@ -359,6 +353,7 @@ dialog::backdrop { background: #0a0c1285; backdrop-filter: blur(7px); }
   .links .button { font-size: 12px; padding: 10px 8px; gap: 4px; }
   .links .text-link { font-size: 12px; gap: 1px; }
   .links .text-link .ico { width: 13px; }
+  .classic-download { justify-content: start; }
   .requirements { font-size: 11px; display: grid; justify-content: start; margin-top: 10px; gap: 1px; }
   .stage { height: calc(100svh - 82px); min-height: 235px; }
   .stage::before { width: 84vw; height: auto; top: 50%; mask-image: var(--sides); }

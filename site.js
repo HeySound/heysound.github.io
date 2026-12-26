@@ -31,7 +31,9 @@ function setLocale(chinese) {
   for (const link of all('[data-link=speaker]')) {
     link.href = 'https://github.com/HeySound/HeySpeaker/blob/main/README' + (zh ? '' : '_EN') + '.md';
   }
-  $('[data-link=helper]').href = project + '/blob/main/docs/ADAPT_DEVICE.md' + (zh ? '' : '#english');
+  for (const link of all('[data-link=helper]')) {
+    link.href = project + '/blob/main/docs/ADAPT_DEVICE.md' + (zh ? '' : '#english');
+  }
   $('[data-link=apple]').href = 'https://support.apple.com/' + (zh ? 'zh-cn' : 'en-us') + '/102445';
   for (const link of all('article .button')) {
     link.setAttribute('aria-label', (zh ? '下载 ' : 'Download ') + link.closest('article').querySelector('h2').textContent);
@@ -75,7 +77,7 @@ function selectApp(id) {
     button.setAttribute('aria-pressed', String(selected));
   }
   updatePreview();
-  selectEdition(id === 'heybudsclassic');
+  selectEdition(id === 'heybuds' && useClassic);
 }
 picker.hidden = false;
 for (const [i, button] of appButtons.entries()) {
@@ -158,7 +160,7 @@ const aliases = {
 };
 
 const normalize = value => value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
-function indexHeadphones(catalog, app) {
+function indexHeadphones(catalog) {
   const models = [];
   for (const [group, labels] of Object.entries(catalog)) {
     for (const label of labels) {
@@ -174,13 +176,13 @@ function indexHeadphones(catalog, app) {
       const model = hasBrand ? name.slice(brand.length).trim() : name;
       const aliasesForModel = (aliases[brand] || '').split(' ').map(alias => alias + model);
       const key = [labelName, ...aliasesForModel, note.match(/[A-Z0-9]{6,}/)?.[0] || ''].map(normalize).join(' ');
-      models.push({ name: labelName, note, key, app });
+      models.push({ name: labelName, note, key, app: 'HeyBuds' });
     }
   }
   return models;
 }
-const modern = indexHeadphones(typeof budsCatalog === 'undefined' ? {} : budsCatalog, 'HeyBuds');
-const classic = indexHeadphones(typeof classicCatalog === 'undefined' ? {} : classicCatalog, 'HeyBuds Classic');
+const modern = indexHeadphones(typeof budsCatalog === 'undefined' ? {} : budsCatalog);
+const classic = indexHeadphones(typeof classicCatalog === 'undefined' ? {} : classicCatalog);
 const budsCount = modern.length;
 const speakerModels = [
   ['EDIFIER M60', '漫步者', '输入源和智能背光', 'Inputs and smart backlight'],
@@ -213,14 +215,10 @@ function selectEdition(value) {
   }
   const tag = useClassic ? 'classic-v' + classicVersion : 'v' + budsVersion;
   for (const link of all('[data-doc]')) link.href = project + '/blob/' + tag + '/docs/' + link.dataset.doc + '.md';
+  $('.classic-download').classList.toggle('selected', useClassic);
   $('.finder [data-link=speaker]').hidden = useClassic;
   $('.examples button:last-child').hidden = useClassic;
   renderDevices();
-}
-if (budsCount && classic.length) {
-  const classicList = $('#heybudsclassic .text-link');
-  classicList.href = '#devices';
-  classicList.onclick = () => selectEdition(true);
 }
 for (const button of all('.editions button')) {
   button.onclick = () => selectEdition(button.dataset.classic === 'true');
@@ -233,11 +231,11 @@ function renderDevices() {
   const tokens = query.value.trim().split(/\s+/).map(normalize).filter(Boolean);
   const matches = tokens.length ? models.filter(m => tokens.every(t => m.key.includes(t))) : [];
   results.replaceChildren();
-  const count = useClassic ? 'HeyBuds Classic ' + classicVersion + ' · ' + classic.length : 'HeyBuds ' + budsVersion + ' · ' + budsCount;
+  const count = useClassic ? 'HeyBuds · macOS 13–15 · ' + classic.length : 'HeyBuds ' + budsVersion + ' · ' + budsCount;
   const summary = count + (zh ? ' 条目录记录' : ' catalog entries') + (useClassic ? '' :
     ' · HeySpeaker 0.3 · ' + speakerModels.length + (zh ? ' 款音箱支持实验性控制' : ' experimental speaker profiles'));
   const empty = useClassic
-    ? (zh ? 'Classic 目录中未找到匹配型号。' : 'No match in the Classic catalog.')
+    ? (zh ? 'macOS 13–15 的 HeyBuds 目录中未找到匹配型号。' : 'No match in the HeyBuds catalog for macOS 13–15.')
     : (zh ? '目录中未找到匹配型号。音箱仍可尝试系统输出切换。' : 'No matching entry. System output switching may still work for speakers.');
   $('#status').textContent = !tokens.length ? summary : matches.length === 0 ? empty
     : (zh ? '找到 ' + matches.length + ' 条记录' : matches.length + (matches.length === 1 ? ' match' : ' matches'));

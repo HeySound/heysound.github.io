@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HeySound — Headphones and speakers in your Mac menu bar</title>
-  <meta name="description" content="Download HeyBuds, HeyBuds Classic, HeySound Helper and HeySpeaker for Mac. Look up headphones and speakers by model. 查询耳机与音箱兼容性，下载 Mac 菜单栏应用。">
+  <meta name="description" content="Download HeyBuds, HeySpeaker and HeySound Helper for Mac. Look up headphones and speakers by model. 查询耳机与音箱兼容性，下载 Mac 菜单栏应用。">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://heysound.github.io/">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg?v=d">
@@ -14,9 +14,9 @@
   <meta property="og:url" content="https://heysound.github.io/">
   <meta property="og:image" content="https://heysound.github.io/assets/earbuds-and-speaker.webp">
   <meta property="og:image:alt" content="White wireless earbuds next to a charcoal speaker with an orange dial">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
   <script defer src="catalog.js?v=3"></script>
-  <script defer src="site.js?v=6"></script>
+  <script defer src="site.js?v=7"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -34,9 +34,8 @@
     <a class="brand" href="#top"><img src="assets/wordmark.svg" alt="HeySound" width="461" height="119"></a>
     <div class="app-picker" role="group" aria-label="Choose an app" hidden>
       <button type="button" aria-controls="heybuds" aria-pressed="true">HeyBuds</button>
-      <button type="button" aria-controls="heybudsclassic" aria-pressed="false" aria-label="HeyBuds Classic"><span class="long-name">HeyBuds </span>Classic</button>
-      <button type="button" aria-controls="heysoundhelper" aria-pressed="false" aria-label="HeySound Helper"><span class="long-name">HeySound </span>Helper</button>
       <button type="button" aria-controls="heyspeaker" aria-pressed="false">HeySpeaker</button>
+      <button type="button" aria-controls="heysoundhelper" aria-pressed="false">Helper</button>
     </div>
     <nav id="navigation" aria-label="Main">
       <a href="#devices" data-zh="设备支持">Devices</a>
@@ -63,7 +62,10 @@
         </div>
         <div class="requirements">
           <span data-zh="Apple 芯片 · macOS 26 及以上">Apple silicon · macOS 26 or later</span>
-          <a href="#heybudsclassic" data-zh="macOS 13–15 经典版">Classic for macOS 13–15</a>
+          <a class="classic-download" href="https://github.com/HeySound/HeyBuds/releases/download/v2.0/HeyBudsClassic-universal.dmg">
+            <span><svg class="ico"><use href="#download"/></svg><span data-zh="下载 Classic 1.0">Get Classic 1.0</span></span>
+            <span data-zh="macOS 13–15 · Apple 芯片与 Intel">macOS 13–15 · Apple silicon &amp; Intel</span>
+          </a>
         </div>
       </div>
       <div class="stage">
@@ -76,58 +78,6 @@
           <button type="button" data-shot="buds-advanced" data-zh="高级功能" aria-pressed="false">Settings</button>
           <button type="button" data-shot="buds-connected" data-zh="通用控制" aria-pressed="false">Basic controls</button>
         </div>
-      </div>
-    </article>
-    <article id="heybudsclassic" aria-labelledby="heybudsclassic-title">
-      <div class="product">
-        <div class="identity">
-          <img src="assets/HeyBudsClassic.webp" alt="" width="46" height="46">
-          <h2 id="heybudsclassic-title">HeyBuds Classic 1.0</h2>
-        </div>
-        <p class="headline"><span data-zh="两种芯片，">One app,</span> <span data-zh="一个安装包">both chips</span><em data-zh="。">.</em></p>
-        <p class="intro" data-zh="在 macOS 13–15 的菜单栏查看耳机电量，按型号切换降噪、通透或调整音效。Intel 和 Apple 芯片的 Mac 共用一个安装包，沿用旧版 HeyBuds 的设置。">Check battery levels, switch listening modes and adjust EQ on supported headphones. One download covers Intel and Apple silicon Macs on macOS 13–15 and keeps your HeyBuds settings.</p>
-        <div class="links">
-          <a class="button" href="https://github.com/HeySound/HeyBuds/releases/download/v2.0/HeyBudsClassic-universal.dmg"><svg class="ico"><use href="#download"/></svg><span><span class="action" data-zh="下载 ">Get </span>HeyBuds Classic 1.0</span></a>
-          <a class="text-link" href="https://github.com/HeySound/HeyBuds/blob/classic-v1.0/docs/SUPPORTED_DEVICES.md"><span data-zh="支持型号">Device list</span><svg class="ico"><use href="#search"/></svg></a>
-        </div>
-        <div class="requirements">
-          <span data-zh="macOS 13–15 · Apple 芯片与 Intel · Universal 2">macOS 13–15 · Apple silicon &amp; Intel · Universal 2</span>
-          <span data-zh="安装后保留 HeyBuds.app 名称">Installs as HeyBuds.app</span>
-        </div>
-      </div>
-      <div class="stage">
-        <a class="screen" data-preview="heybudsclassic" data-first="buds-classic" href="assets/buds-classic.webp" aria-label="Preview HeyBuds Classic">
-          <noscript><img src="assets/buds-classic.webp" alt="HeyBuds Classic" width="772" height="1022"></noscript>
-          <span class="zoom"><svg class="ico"><use href="#expand"/></svg></span>
-        </a>
-        <div class="views" role="group" aria-label="HeyBuds Classic" hidden>
-          <button type="button" data-shot="buds-classic" data-zh="主面板" aria-pressed="true">Overview</button>
-          <button type="button" data-shot="buds-advanced" data-zh="高级功能" aria-pressed="false">Settings</button>
-        </div>
-      </div>
-    </article>
-    <article id="heysoundhelper" aria-labelledby="heysoundhelper-title">
-      <div class="product">
-        <div class="identity">
-          <img src="assets/helper.svg" alt="" width="46" height="46">
-          <h2 id="heysoundhelper-title">HeySound Helper 1.0</h2>
-        </div>
-        <p class="headline"><span data-zh="耳机音箱，">Test controls</span> <span data-zh="逐项适配">one by one</span><em data-zh="。">.</em></p>
-        <p class="intro" data-zh="选择耳机或音箱，先测连接，再验证降噪、双连、输入源或灯光。随时跳过或停止，结果先保存在本机。预览后可免登录私下反馈。">Test the connection, then check headphone modes, multipoint, speaker inputs or lights. Skip or stop anytime. Results save locally. Review and share privately without an account.</p>
-        <div class="links">
-          <a class="button" href="https://github.com/HeySound/HeyBuds/releases/download/v2.0/HeySoundHelper-arm64.dmg"><svg class="ico"><use href="#download"/></svg><span><span class="action" data-zh="下载 ">Get </span>HeySound Helper 1.0</span></a>
-          <a class="text-link" data-link="helper" href="https://github.com/HeySound/HeyBuds/blob/main/docs/ADAPT_DEVICE.md#english"><span data-zh="适配指南">Setup guide</span><svg class="ico"><use href="#out"/></svg></a>
-        </div>
-        <div class="requirements">
-          <span data-zh="Apple 芯片 · macOS 26 及以上">Apple silicon · macOS 26 or later</span>
-          <span data-zh="可选安装 · 兼容已保存的耳机配置">Optional · Keeps your existing headphone profiles</span>
-        </div>
-      </div>
-      <div class="stage">
-        <a class="screen" data-preview="heysoundhelper" data-first="helper" href="assets/helper-en.webp" aria-label="Preview HeySound Helper">
-          <noscript><img src="assets/helper-en.webp" alt="HeySound Helper" width="1020" height="1120"></noscript>
-          <span class="zoom"><svg class="ico"><use href="#expand"/></svg></span>
-        </a>
       </div>
     </article>
     <article id="heyspeaker" aria-labelledby="heyspeaker-title">
@@ -160,6 +110,30 @@
         </div>
       </div>
     </article>
+    <article id="heysoundhelper" aria-labelledby="heysoundhelper-title">
+      <div class="product">
+        <div class="identity">
+          <img src="assets/helper.svg" alt="" width="46" height="46">
+          <h2 id="heysoundhelper-title">Helper 1.0</h2>
+        </div>
+        <p class="headline"><span data-zh="耳机音箱，">Test controls</span> <span data-zh="逐项适配">one by one</span><em data-zh="。">.</em></p>
+        <p class="intro" data-zh="选择耳机或音箱，先测连接，再验证降噪、双连、输入源或灯光。随时跳过或停止，结果先保存在本机。预览后可免登录私下反馈。">Test the connection, then check headphone modes, multipoint, speaker inputs or lights. Skip or stop anytime. Results save locally. Review and share privately without an account.</p>
+        <div class="links">
+          <a class="button" href="https://github.com/HeySound/HeyBuds/releases/download/v2.0/HeySoundHelper-arm64.dmg"><svg class="ico"><use href="#download"/></svg><span><span class="action" data-zh="下载 ">Get </span>Helper 1.0</span></a>
+          <a class="text-link" data-link="helper" href="https://github.com/HeySound/HeyBuds/blob/main/docs/ADAPT_DEVICE.md#english"><span data-zh="适配指南">Setup guide</span><svg class="ico"><use href="#out"/></svg></a>
+        </div>
+        <div class="requirements">
+          <span data-zh="Apple 芯片 · macOS 26 及以上">Apple silicon · macOS 26 or later</span>
+          <span data-zh="可选安装 · 兼容已保存的耳机配置">Optional · Keeps your existing headphone profiles</span>
+        </div>
+      </div>
+      <div class="stage">
+        <a class="screen" data-preview="heysoundhelper" data-first="helper" href="assets/helper-en.webp" aria-label="Preview HeySound Helper">
+          <noscript><img src="assets/helper-en.webp" alt="HeySound Helper" width="1020" height="1120"></noscript>
+          <span class="zoom"><svg class="ico"><use href="#expand"/></svg></span>
+        </a>
+      </div>
+    </article>
   </section>
   <section class="wash" id="devices" aria-labelledby="devices-title">
     <div class="wrap block finder">
@@ -185,7 +159,7 @@
         <p id="status" role="status"></p>
         <ul id="results"></ul>
         <button type="button" id="more" hidden data-zh="显示更多">Show more</button>
-        <p id="unlisted" hidden><span data-zh="设备未收录？可以尝试">For unlisted devices, try</span> <a href="#heysoundhelper">HeySound Helper</a></p>
+        <p id="unlisted" hidden><span data-zh="设备未收录？可以尝试">For unlisted devices, try</span> <a href="#heysoundhelper">Helper</a></p>
       </div>
     </div>
   </section>
@@ -195,11 +169,11 @@
     <div>
       <details>
         <summary data-zh="我需要安装哪几个应用？">Which apps do I need?</summary>
-        <p data-zh="耳机按系统版本选择 HeyBuds 或 HeyBuds Classic。音箱用 HeySpeaker，它有独立的下载、更新和问题反馈入口，可以和 HeyBuds 同时运行。想逐项测试兼容性时，再安装 HeySound Helper。">Choose HeyBuds or HeyBuds Classic for your macOS version. HeySpeaker runs alongside HeyBuds and has its own downloads, updates and issue tracker. Install HeySound Helper only if you want to test device controls.</p>
+        <p data-zh="耳机用 HeyBuds。音箱用 HeySpeaker，它有独立的下载、更新和问题反馈入口，可以和 HeyBuds 同时运行。想逐项测试兼容性时，再安装 Helper。">Use HeyBuds for headphones. HeySpeaker runs alongside HeyBuds and has its own downloads, updates and issue tracker. Install Helper only if you want to test device controls.</p>
       </details>
       <details>
         <summary data-zh="支持哪些 Mac？如何安装？">Will it run on my Mac? How do I install it?</summary>
-        <p data-zh="HeyBuds 2.0、HeySound Helper 和 HeySpeaker 需要 Apple 芯片和 macOS 26 或更新版本。运行 macOS 13、14、15 的 Intel 和 Apple 芯片 Mac 使用 HeyBuds Classic。打开 DMG，把应用拖进「应用程序」后启动。">HeyBuds 2.0, HeySound Helper and HeySpeaker require Apple silicon and macOS 26 or later. For macOS 13, 14 or 15, use HeyBuds Classic on Intel or Apple silicon. Open the DMG, drag the app to Applications and launch it.</p>
+        <p data-zh="HeyBuds 2.0、HeySpeaker 和 Helper 需要 Apple 芯片和 macOS 26 或更新版本。运行 macOS 13–15 的 Mac 请在 HeyBuds 下下载经典版。打开 DMG，把应用拖进「应用程序」后启动。">HeyBuds 2.0, HeySpeaker and Helper require Apple silicon and macOS 26 or later. For macOS 13–15, use the Classic download under HeyBuds. Open the DMG, drag the app to Applications and launch it.</p>
         <p><span data-zh="如果 macOS 拦截了首次启动，请先核对下载来源。">If macOS blocks the first launch, check where you downloaded the app.</span> <a data-link="apple" href="https://support.apple.com/en-us/102445" data-zh="查看 Apple 的说明">See Apple’s guidance</a></p>
       </details>
       <details>
@@ -207,20 +181,20 @@
         <p data-zh="健康功能默认关闭。在 HeyBuds 2.0 的设置中开启后，可以查看所选耳机近七天的估算听音时长和按时长加权的平均音量百分比。静音播放也可能计入。音量百分比不能换算为入耳分贝。部分 OPPO 和一加耳机还可单独试用颈椎健康功能。">Health is off by default. Enable it in HeyBuds 2.0 settings to see seven days of estimated listening time and time-weighted average volume for the selected headphones. Silent playback may count. Volume percentages cannot tell you the sound level at your ear in decibels. Selected OPPO and OnePlus models also offer an experimental posture option.</p>
       </details>
       <details>
-        <summary data-zh="助手会上传我的设备信息吗？">What does Helper share?</summary>
-        <p data-zh="助手先在 GitHub 核对所选产品的正式版和适配配置，这一步不上传设备信息。完成或停止后，结果先保存在本机。你可以预览后将公开型号、固件、软件版本和验证结果私下发给维护者，无需登录。报告不含蓝牙地址、昵称、序列号、原始日志或健康数据。自动发送默认关闭，开启后可随时关闭。">Helper checks the selected product’s stable GitHub release and setup profile without sending device information. Results are saved locally first. You can preview the public model, firmware, app versions and test results, then send them privately to the maintainer without signing in. Reports exclude Bluetooth addresses, nicknames, serial numbers, raw logs and health data. Automatic sending is off by default and can be disabled anytime.</p>
-      </details>
-      <details>
         <summary data-zh="为什么设备在清单里，却没有降噪开关？">Why are some controls missing on a listed device?</summary>
         <p data-zh="某些型号只能显示电量或读取状态。请先在 macOS 蓝牙设置中连接耳机，再从菜单栏打开 HeyBuds。若仍有问题，反馈时请附上设备完整型号、固件和 macOS 版本。">Some models provide only battery or read-only status. Connect your headphones in macOS Bluetooth settings, then open HeyBuds from the menu bar. When reporting a problem, include the exact model, firmware and macOS versions.</p>
       </details>
       <details>
         <summary data-zh="如何在 HeySpeaker 查看适配结果？">How do I review speaker tests in HeySpeaker?</summary>
-        <p data-zh="先退出 HeySpeaker 和手机控制应用，用 HeySound Helper 测试音箱。保存后重新打开 HeySpeaker 0.3，在「适配与反馈」中选择记录，查看连接、音量、灯光或输入源的验证结果。可以导出或私下发送预览中的报告。HeySpeaker 不会自动发送。">Quit HeySpeaker and any phone controller before testing with HeySound Helper. Save your results, reopen HeySpeaker 0.3 and choose Setup &amp; feedback. Review connection, volume, lighting or input results, then export the report or send it privately. HeySpeaker never sends reports automatically.</p>
+        <p data-zh="先退出 HeySpeaker 和手机控制应用，用 Helper 测试音箱。保存后重新打开 HeySpeaker 0.3，在「适配与反馈」中选择记录，查看连接、音量、灯光或输入源的验证结果。可以导出或私下发送预览中的报告。HeySpeaker 不会自动发送。">Quit HeySpeaker and any phone controller before testing with Helper. Save your results, reopen HeySpeaker 0.3 and choose Setup &amp; feedback. Review connection, volume, lighting or input results, then export the report or send it privately. HeySpeaker never sends reports automatically.</p>
       </details>
       <details>
         <summary data-zh="音箱用的是 USB 或 AUX，也要连接蓝牙吗？">Do wired speakers need Bluetooth?</summary>
         <p data-zh="选择 Mac 输出不需要蓝牙。音量和静音取决于音频驱动。要尝试控制音箱本身的输入源或灯光，即使用 USB 或 AUX 播放，也需要低功耗蓝牙。切换输入源时播放可能中断。">You can select a Mac output without Bluetooth. Volume and mute depend on its driver. Experimental hardware controls use Bluetooth Low Energy even during USB or AUX playback. Switching inputs may interrupt playback.</p>
+      </details>
+      <details>
+        <summary data-zh="助手会上传我的设备信息吗？">What does Helper share?</summary>
+        <p data-zh="助手先在 GitHub 核对所选产品的正式版和适配配置，这一步不上传设备信息。完成或停止后，结果先保存在本机。你可以预览后将公开型号、固件、软件版本和验证结果私下发给维护者，无需登录。报告不含蓝牙地址、昵称、序列号、原始日志或健康数据。自动发送默认关闭，开启后可随时关闭。">Helper checks the selected product’s stable GitHub release and setup profile without sending device information. Results are saved locally first. You can preview the public model, firmware, app versions and test results, then send them privately to the maintainer without signing in. Reports exclude Bluetooth addresses, nicknames, serial numbers, raw logs and health data. Automatic sending is off by default and can be disabled anytime.</p>
       </details>
     </div>
   </section>
@@ -228,8 +202,9 @@
   <footer class="wrap">
     <a class="brand" href="#top"><img src="assets/wordmark.svg" alt="HeySound" width="461" height="119"></a>
     <a href="https://github.com/HeySound">GitHub <svg class="ico"><use href="#out"/></svg></a>
-    <a href="https://github.com/HeySound/HeyBuds/issues"><span data-zh="耳机与助手反馈">Headphone &amp; Helper issues</span><svg class="ico"><use href="#out"/></svg></a>
+    <a href="https://github.com/HeySound/HeyBuds/issues"><span data-zh="耳机反馈">Headphone issues</span><svg class="ico"><use href="#out"/></svg></a>
     <a href="https://github.com/HeySound/HeySpeaker/issues"><span data-zh="音箱反馈">Speaker issues</span><svg class="ico"><use href="#out"/></svg></a>
+    <a data-link="helper" href="https://github.com/HeySound/HeyBuds/blob/main/docs/ADAPT_DEVICE.md#english"><span data-zh="助手指南">Helper guide</span><svg class="ico"><use href="#out"/></svg></a>
   </footer>
 
   <dialog aria-labelledby="preview-title">
