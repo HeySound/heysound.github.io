@@ -2,7 +2,7 @@
 
 const $ = selector => document.querySelector(selector);
 const all = selector => document.querySelectorAll(selector);
-const project = 'https://github.com/abaichuan1017/HeyBuds';
+const project = 'https://github.com/HeySound/HeyBuds';
 const translations = [...all('[data-zh]')].map(node => [node, node.textContent]);
 const langSwitch = $('#language');
 const nav = $('#navigation');
@@ -28,10 +28,15 @@ function setLocale(chinese) {
   $('#close').setAttribute('aria-label', zh ? '关闭' : 'Close');
   query.placeholder = zh ? '搜索品牌或型号' : 'Search by brand or model';
   query.setAttribute('aria-label', query.placeholder);
-  $('[data-link=speaker]').href = project + '/blob/heyspeaker-v0.1-beta.1/README' + (zh ? '' : '_EN') + '.md';
+  for (const link of all('[data-link=speaker]')) {
+    link.href = 'https://github.com/HeySound/HeySpeaker/blob/main/README' + (zh ? '' : '_EN') + '.md';
+  }
   $('[data-link=helper]').href = project + '/blob/main/docs/ADAPT_DEVICE.md' + (zh ? '' : '#english');
   $('[data-link=apple]').href = 'https://support.apple.com/' + (zh ? 'zh-cn' : 'en-us') + '/102445';
-  selectApp(activeApp.id);
+  for (const link of all('article .button')) {
+    link.setAttribute('aria-label', (zh ? '下载 ' : 'Download ') + link.closest('article').querySelector('h2').textContent);
+  }
+  updatePreview();
   renderDevices();
 }
 
@@ -70,6 +75,7 @@ function selectApp(id) {
     button.setAttribute('aria-pressed', String(selected));
   }
   updatePreview();
+  selectEdition(id === 'heybudsclassic');
 }
 picker.hidden = false;
 for (const [i, button] of appButtons.entries()) {
@@ -133,7 +139,8 @@ if (dialog.showModal) {
       $('#preview-image').alt = name + (zh ? ' 界面示例' : ' interface preview');
       const download = app.querySelector('.button');
       $('#preview-app').href = download.href;
-      $('#preview-app span').textContent = download.textContent;
+      $('#preview-app span').textContent = app.querySelector('h2').textContent;
+      $('#preview-app').setAttribute('aria-label', download.getAttribute('aria-label'));
       dialog.showModal();
     });
   }
@@ -151,9 +158,9 @@ const aliases = {
 };
 
 const normalize = value => value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
-const models = [];
-if (typeof budsCatalog !== 'undefined') {
-  for (const [group, labels] of Object.entries(budsCatalog)) {
+function indexHeadphones(catalog, app) {
+  const models = [];
+  for (const [group, labels] of Object.entries(catalog)) {
     for (const label of labels) {
       const [name, rawNote] = label.replace(/）$/, '').split('（');
       const note = rawNote || ({
@@ -167,18 +174,23 @@ if (typeof budsCatalog !== 'undefined') {
       const model = hasBrand ? name.slice(brand.length).trim() : name;
       const aliasesForModel = (aliases[brand] || '').split(' ').map(alias => alias + model);
       const key = [labelName, ...aliasesForModel, note.match(/[A-Z0-9]{6,}/)?.[0] || ''].map(normalize).join(' ');
-      models.push({ name: labelName, note, key, app: 'HeyBuds' });
+      models.push({ name: labelName, note, key, app });
     }
   }
+  return models;
 }
-const budsCount = models.length;
+const modern = indexHeadphones(typeof budsCatalog === 'undefined' ? {} : budsCatalog, 'HeyBuds');
+const classic = indexHeadphones(typeof classicCatalog === 'undefined' ? {} : classicCatalog, 'HeyBuds Classic');
+const budsCount = modern.length;
 const speakerModels = [
   ['EDIFIER M60', '漫步者', '输入源和智能背光', 'Inputs and smart backlight'],
   ['EDIFIER M90', '漫步者', '输入源', 'Inputs'],
   ['Klipsch ProMedia Lumina 2.1', '杰士 1073451', '输入源和灯光 · 仅 1073451 固件 1.0.1', 'Inputs and lighting · 1073451, firmware 1.0.1 only']
 ];
 for (const [name, alias, cn, en] of speakerModels) {
-  models.push({ name, key: normalize(name) + ' ' + normalize(alias + name.slice(name.indexOf(' '))), cn, en, app: 'HeySpeaker' });
+  const model = name.slice(name.indexOf(' '));
+  const key = [name, ...alias.split(' ').map(part => part + model)].map(normalize).join(' ');
+  modern.push({ name, key, cn, en, app: 'HeySpeaker' });
 }
 
 function localNote(entry) {
@@ -191,15 +203,43 @@ function localNote(entry) {
 }
 
 let limit = 6;
+let useClassic = false;
+function selectEdition(value) {
+  if (!budsCount || !classic.length) return;
+  useClassic = value;
+  limit = 6;
+  for (const button of all('.editions button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.classic === String(value)));
+  }
+  const tag = useClassic ? 'classic-v' + classicVersion : 'v' + budsVersion;
+  for (const link of all('[data-doc]')) link.href = project + '/blob/' + tag + '/docs/' + link.dataset.doc + '.md';
+  $('.finder [data-link=speaker]').hidden = useClassic;
+  $('.examples button:last-child').hidden = useClassic;
+  renderDevices();
+}
+if (budsCount && classic.length) {
+  const classicList = $('#heybudsclassic .text-link');
+  classicList.href = '#devices';
+  classicList.onclick = () => selectEdition(true);
+}
+for (const button of all('.editions button')) {
+  button.onclick = () => selectEdition(button.dataset.classic === 'true');
+}
+
 function renderDevices() {
-  if (!budsCount) return;
+  if (!budsCount || !classic.length) return;
+  const models = useClassic ? classic : modern;
   $('.lookup').hidden = false;
   const tokens = query.value.trim().split(/\s+/).map(normalize).filter(Boolean);
   const matches = tokens.length ? models.filter(m => tokens.every(t => m.key.includes(t))) : [];
   results.replaceChildren();
-  const summary = zh ? ' 条目录记录 · 另有 3 款音箱可尝试硬件控制' : ' catalog entries · 3 experimental speaker profiles';
-  $('#status').textContent = !tokens.length ? 'HeyBuds ' + budsVersion + ' · ' + budsCount + summary
-    : matches.length === 0 ? (zh ? '目录中未找到匹配型号。音箱仍可尝试系统输出切换。' : 'No matching entry. System output switching may still work for speakers.')
+  const count = useClassic ? 'HeyBuds Classic ' + classicVersion + ' · ' + classic.length : 'HeyBuds ' + budsVersion + ' · ' + budsCount;
+  const summary = count + (zh ? ' 条目录记录' : ' catalog entries') + (useClassic ? '' :
+    ' · HeySpeaker 0.3 · ' + speakerModels.length + (zh ? ' 款音箱支持实验性控制' : ' experimental speaker profiles'));
+  const empty = useClassic
+    ? (zh ? 'Classic 目录中未找到匹配型号。' : 'No match in the Classic catalog.')
+    : (zh ? '目录中未找到匹配型号。音箱仍可尝试系统输出切换。' : 'No matching entry. System output switching may still work for speakers.');
+  $('#status').textContent = !tokens.length ? summary : matches.length === 0 ? empty
     : (zh ? '找到 ' + matches.length + ' 条记录' : matches.length + (matches.length === 1 ? ' match' : ' matches'));
   for (const entry of matches.slice(0, limit)) {
     const li = document.createElement('li');
@@ -212,16 +252,17 @@ function renderDevices() {
       label.append(small);
     }
     const link = document.createElement('a');
-    link.href = '#' + entry.app.toLowerCase();
+    const appID = entry.app.replaceAll(' ', '').toLowerCase();
+    link.href = '#' + appID;
     const icon = new Image(24, 24);
-    icon.src = 'assets/' + entry.app + '.webp';
+    icon.src = $('#' + appID + ' .identity img').src;
     icon.alt = '';
     link.append(icon, entry.app + ' ↑');
     li.append(label, link);
     results.append(li);
   }
   more.hidden = matches.length <= limit;
-  $('#unlisted').hidden = !tokens.length || matches.length > 0;
+  $('#unlisted').hidden = useClassic || !tokens.length || matches.length > 0;
 }
 query.oninput = () => { limit = 6; renderDevices(); };
 for (const button of all('.examples button')) {
@@ -238,6 +279,7 @@ let preferred = new URLSearchParams(location.search).get('lang');
 if (!preferred) {
   try { preferred = localStorage.getItem('heysound-lang'); } catch {}
 }
+selectApp(activeApp.id);
 setLocale((preferred || navigator.language).toLowerCase().startsWith('zh'));
 langSwitch.onclick = () => {
   setLocale(!zh);
