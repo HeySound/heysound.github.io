@@ -18,4 +18,4 @@ Review the generated `catalog.js` diff, aliases and model notes before publishin
 
 ## Assets
 
-Product screenshots and the HeyBuds and HeySpeaker icons are from [HeyBuds v1.4.1](https://github.com/abaichuan1017/HeyBuds/tree/v1.4.1/docs) and [HeySpeaker 0.1 Beta 1](https://github.com/abaichuan1017/HeyBuds/tree/heyspeaker-v0.1-beta.1/Speaker/images). The frosted background and social preview use an AI-generated product illustration. The waveform and Helper illustration are site artwork.
+The gallery uses the published screenshots from [HeyBuds v1.4.2](https://github.com/abaichuan1017/HeyBuds/tree/v1.4.2/docs/images) and [HeySpeaker 0.1 Beta 1](https://github.com/abaichuan1017/HeyBuds/tree/heyspeaker-v0.1-beta.1/Speaker/images). The HeyBuds panels are in Chinese in both locales. The speaker and helper previews follow the selected language. The product icons are from [HeyBuds v1.4.1](https://github.com/abaichuan1017/HeyBuds/tree/v1.4.1/docs) and the HeySpeaker beta. The frosted background and social preview use an AI-generated product illustration. The waveform and Helper illustration are site artwork.

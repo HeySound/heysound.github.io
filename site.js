@@ -21,6 +21,7 @@ function setLocale(chinese) {
   langSwitch.hidden = false;
   $('#language span').lang = zh ? 'en' : 'zh-Hans';
   $('#language span').textContent = zh ? 'EN' : '中文';
+  langSwitch.setAttribute('aria-label', zh ? 'Switch to English' : '切换到中文');
   picker.setAttribute('aria-label', zh ? '选择应用' : 'Select an app');
   nav.setAttribute('aria-label', zh ? '主导航' : 'Main');
   toggle.setAttribute('aria-label', zh ? '菜单' : 'Menu');
@@ -30,54 +31,73 @@ function setLocale(chinese) {
   $('[data-link=speaker]').href = project + '/blob/heyspeaker-v0.1-beta.1/README' + (zh ? '' : '_EN') + '.md';
   $('[data-link=helper]').href = project + '/blob/main/docs/ADAPT_DEVICE.md' + (zh ? '' : '#english');
   $('[data-link=apple]').href = 'https://support.apple.com/' + (zh ? 'zh-cn' : 'en-us') + '/102445';
-  // Resolve the language before requesting either product screenshot.
-  for (const link of all('.screen[data-img]')) {
-    const image = link.querySelector('img') || new Image();
-    image.loading = link.closest('article').hidden ? 'lazy' : 'eager';
-    image.alt = link.closest('article').querySelector('h2').textContent;
-    image.src = 'assets/' + link.dataset.img + (zh ? '-zh' : '-en') + '.webp';
-    link.href = image.src;
-    if (!image.parentNode) link.prepend(image);
-  }
-  for (const link of all('[data-preview]')) {
-    const app = $('#' + link.dataset.preview + ' h2').textContent;
-    link.setAttribute('aria-label', zh ? '查看 ' + app + ' 界面' : 'Preview ' + app);
-  }
+  selectApp(activeApp.id);
   renderDevices();
 }
 
-// Keep incoming product links and the mobile picker on the same app.
 const picker = $('.app-picker');
 const appButtons = [...picker.querySelectorAll('button')];
-const compact = matchMedia('(max-width: 819px)');
-let activeApp = 'heybuds';
+const appIDs = appButtons.map(button => button.getAttribute('aria-controls'));
+const initial = location.hash.slice(1);
+let activeApp = document.getElementById(appIDs.includes(initial) ? initial : appIDs[0]);
+
+function updatePreview() {
+  const link = activeApp.querySelector('.screen');
+  const current = activeApp.querySelector('.views [aria-pressed="true"]');
+  const key = current?.dataset.shot || link.dataset.first;
+  const lang = key.startsWith('buds') ? '' : zh ? '-zh' : '-en';
+  const url = 'assets/' + key + lang + '.webp';
+  const name = activeApp.querySelector('h2').textContent;
+  const label = current ? name + ' · ' + current.textContent : name;
+  const image = link.querySelector('img') || new Image();
+  if (!image.parentNode) link.prepend(image);
+  image.alt = label;
+  // Each screenshot has a different aspect ratio. Keep the original proportions.
+  if (image.getAttribute('src') !== url) {
+    image.removeAttribute('width');
+    image.removeAttribute('height');
+    image.src = url;
+  }
+  link.href = url;
+  link.setAttribute('aria-label', zh ? '放大查看 ' + label : 'Enlarge ' + label);
+}
 
 function selectApp(id) {
-  activeApp = id;
-  picker.hidden = !compact.matches;
-  for (const button of appButtons) {
-    const app = document.getElementById(button.getAttribute('aria-controls'));
-    const selected = app.id === id;
-    app.hidden = compact.matches && !selected;
+  activeApp = document.getElementById(id);
+  for (const [i, button] of appButtons.entries()) {
+    const selected = appIDs[i] === id;
+    document.getElementById(appIDs[i]).hidden = !selected;
     button.setAttribute('aria-pressed', String(selected));
   }
+  updatePreview();
 }
-function openLinkedApp() {
-  const id = location.hash.slice(1);
-  if (!appButtons.some(button => button.getAttribute('aria-controls') === id)) return;
-  selectApp(id);
-  if (compact.matches) picker.scrollIntoView({ block: 'start', behavior: 'instant' });
-}
-for (const button of appButtons) {
+picker.hidden = false;
+for (const [i, button] of appButtons.entries()) {
   button.onclick = () => {
-    selectApp(button.getAttribute('aria-controls'));
-    history.replaceState(null, '', '#' + activeApp);
+    selectApp(appIDs[i]);
+    history.replaceState(null, '', '#' + appIDs[i]);
   };
 }
-compact.addEventListener('change', () => selectApp(activeApp));
-window.addEventListener('hashchange', openLinkedApp);
-selectApp(activeApp);
-openLinkedApp();
+
+for (const group of all('.views')) {
+  group.hidden = false;
+  for (const button of group.querySelectorAll('button')) {
+    button.onclick = () => {
+      group.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
+      button.setAttribute('aria-pressed', 'true');
+      updatePreview();
+    };
+  }
+}
+
+// Product links also come from the GitHub profile and device lookup.
+window.addEventListener('hashchange', () => {
+  const id = location.hash.slice(1);
+  if (appIDs.includes(id)) {
+    selectApp(id);
+    window.scrollTo(0, 0);
+  }
+});
 
 function menu(open) {
   nav.classList.toggle('open', open);
@@ -107,11 +127,13 @@ if (dialog.showModal) {
       event.preventDefault();
       const id = link.dataset.preview;
       const app = $('#' + id);
-      const name = app.querySelector('h2').textContent;
+      const name = app.querySelector('.screen img').alt;
       $('#preview-title').textContent = name;
       $('#preview-image').src = app.querySelector('.screen img').src;
       $('#preview-image').alt = name + (zh ? ' 界面示例' : ' interface preview');
-      $('#preview-app').href = '#' + id;
+      const download = app.querySelector('.button');
+      $('#preview-app').href = download.href;
+      $('#preview-app span').textContent = download.textContent;
       dialog.showModal();
     });
   }
@@ -191,7 +213,10 @@ function renderDevices() {
     }
     const link = document.createElement('a');
     link.href = '#' + entry.app.toLowerCase();
-    link.textContent = entry.app + ' ↑';
+    const icon = new Image(24, 24);
+    icon.src = 'assets/' + entry.app + '.webp';
+    icon.alt = '';
+    link.append(icon, entry.app + ' ↑');
     li.append(label, link);
     results.append(li);
   }
