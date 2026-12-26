@@ -1,5 +1,5 @@
-// Generated from https://github.com/abaichuan1017/HeyBuds/blob/v1.4.1/docs/SUPPORTED_DEVICES.md
-const budsVersion = "1.4.1";
+// Generated from https://github.com/abaichuan1017/HeyBuds/blob/v1.4.2/docs/SUPPORTED_DEVICES.md
+const budsVersion = "1.4.2";
 const budsCatalog = {
   "OPPO": [
     "OPPO Enco Buds3s（只读 / read-only）",

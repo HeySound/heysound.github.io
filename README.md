@@ -8,10 +8,10 @@ The site is served directly from the root of `main` on GitHub Pages. It has no b
 
 ## Updating the catalog
 
-The device list is a snapshot of the [HeyBuds 1.4.1 catalog](https://github.com/abaichuan1017/HeyBuds/blob/v1.4.1/docs/SUPPORTED_DEVICES.md). To refresh it, pass the matching stable release tag and its Markdown file to Node.js.
+The device list is a snapshot of the [HeyBuds 1.4.2 catalog](https://github.com/abaichuan1017/HeyBuds/blob/v1.4.2/docs/SUPPORTED_DEVICES.md). To refresh it, pass the matching stable release tag and its Markdown file to Node.js.
 
 ```sh
-node scripts/catalog.mjs v1.4.1 path/to/docs/SUPPORTED_DEVICES.md
+node scripts/catalog.mjs v1.4.2 path/to/docs/SUPPORTED_DEVICES.md
 ```
 
 Review the generated `catalog.js` diff, aliases and model notes before publishing. Experimental speaker controls are tracked separately in `site.js`. Check each DMG link and both languages whenever a release changes its assets.
