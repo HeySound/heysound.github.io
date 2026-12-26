@@ -2,7 +2,7 @@
 
 const $ = selector => document.querySelector(selector);
 const all = selector => document.querySelectorAll(selector);
-const project = 'https://github.com/abaichuan1017/HeyBuds';
+const project = 'https://github.com/HeySound/HeyBuds';
 const translations = [...all('[data-zh]')].map(node => [node, node.textContent]);
 const langSwitch = $('#language');
 const nav = $('#navigation');
@@ -29,7 +29,7 @@ function setLocale(chinese) {
   query.placeholder = zh ? '搜索品牌或型号' : 'Search by brand or model';
   query.setAttribute('aria-label', query.placeholder);
   $('[data-link=speaker]').href = project + '/blob/heyspeaker-v0.1-beta.1/README' + (zh ? '' : '_EN') + '.md';
-  $('[data-link=helper]').href = project + '/blob/main/docs/ADAPT_DEVICE.md' + (zh ? '' : '#english');
+  $('[data-link=helper]').href = project + '/blob/v1.4.2/docs/ADAPT_DEVICE.md' + (zh ? '' : '#english');
   $('[data-link=apple]').href = 'https://support.apple.com/' + (zh ? 'zh-cn' : 'en-us') + '/102445';
   selectApp(activeApp.id);
   renderDevices();
