@@ -32,7 +32,7 @@ function setLocale(chinese) {
     link.href = 'https://github.com/HeySound/HeySpeaker/blob/main/README' + (zh ? '' : '_EN') + '.md';
   }
   for (const link of all('[data-link=helper]')) {
-    link.href = project + '/blob/main/docs/ADAPT_DEVICE.md' + (zh ? '' : '#english');
+    link.href = 'https://github.com/HeySound/HeySound-Helper/blob/main/docs/ADAPT_DEVICE.md' + (zh ? '' : '#english');
   }
   $('[data-link=apple]').href = 'https://support.apple.com/' + (zh ? 'zh-cn' : 'en-us') + '/102445';
   for (const link of all('article .button')) {

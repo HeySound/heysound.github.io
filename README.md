@@ -6,9 +6,9 @@
 | --- | --- | --- |
 | [HeyBuds 2.0](https://heysound.github.io/#heybuds) | 26+, Apple silicon<br>Classic 1.0 for 13–15, Apple silicon and Intel | [HeyBuds](https://github.com/HeySound/HeyBuds) |
 | [HeySpeaker 0.3](https://heysound.github.io/#heyspeaker) | 26+, Apple silicon | [HeySpeaker](https://github.com/HeySound/HeySpeaker) |
-| [Helper 1.0](https://heysound.github.io/#heysoundhelper) | 26+, Apple silicon | [Headphone and speaker setup](https://github.com/HeySound/HeyBuds/blob/main/docs/ADAPT_DEVICE.md#english) |
+| [Helper 1.0](https://heysound.github.io/#heysoundhelper) | 26+, Apple silicon | [Helper](https://github.com/HeySound/HeySound-Helper) · [Headphone and speaker setup](https://github.com/HeySound/HeySound-Helper/blob/main/docs/ADAPT_DEVICE.md#english) |
 
-[Headphone issues](https://github.com/HeySound/HeyBuds/issues) · [Speaker issues](https://github.com/HeySound/HeySpeaker/issues) · [Helper guide](https://github.com/HeySound/HeyBuds/blob/main/docs/ADAPT_DEVICE.md#english)
+[Headphone issues](https://github.com/HeySound/HeyBuds/issues) · [Speaker issues](https://github.com/HeySound/HeySpeaker/issues) · [Helper guide](https://github.com/HeySound/HeySound-Helper/blob/main/docs/ADAPT_DEVICE.md#english)
 
 The site is served directly from the root of `main` on GitHub Pages. It has no build step. To preview locally, run `python3 -m http.server 8000 --bind 127.0.0.1` in this directory and open [localhost](http://127.0.0.1:8000/).
 
