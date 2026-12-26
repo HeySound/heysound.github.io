@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -1 96 96" fill="#f54b10">
   <title>HeySound</title>
-  <path d="M4 19v10M14 7v34M24 17v14M34 7v34M44 19v10" stroke="#f54b10" stroke-width="6.7" stroke-linecap="round"/>
+  <path d="M27 26q0-4 4-5l51-13q4-1 4 3v61c-1 16-33 19-32 6 0-10 14-16 24-13V52C67 41 50 45 35 59v13C34 89 1 90 1 78c0-10 15-17 26-13Zm8 16C48 32 64 28 78 34V23L35 34Z" fill-rule="evenodd"/>
 </svg>
