@@ -18,4 +18,4 @@ Review the generated `catalog.js` diff, aliases and model notes before publishin
 
 ## Assets
 
-Product screenshots and the HeyBuds and HeySpeaker icons are from [HeyBuds v1.4.1](https://github.com/abaichuan1017/HeyBuds/tree/v1.4.1/docs) and [HeySpeaker 0.1 Beta 1](https://github.com/abaichuan1017/HeyBuds/tree/heyspeaker-v0.1-beta.1/Speaker/images). The hero image is an AI-generated illustration. The waveform and Helper illustration are site artwork.
+Product screenshots and the HeyBuds and HeySpeaker icons are from [HeyBuds v1.4.1](https://github.com/abaichuan1017/HeyBuds/tree/v1.4.1/docs) and [HeySpeaker 0.1 Beta 1](https://github.com/abaichuan1017/HeyBuds/tree/heyspeaker-v0.1-beta.1/Speaker/images). The frosted background and social preview use an AI-generated product illustration. The waveform and Helper illustration are site artwork.

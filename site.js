@@ -21,6 +21,7 @@ function setLocale(chinese) {
   langSwitch.hidden = false;
   $('#language span').lang = zh ? 'en' : 'zh-Hans';
   $('#language span').textContent = zh ? 'EN' : '中文';
+  picker.setAttribute('aria-label', zh ? '选择应用' : 'Select an app');
   nav.setAttribute('aria-label', zh ? '主导航' : 'Main');
   toggle.setAttribute('aria-label', zh ? '菜单' : 'Menu');
   $('#close').setAttribute('aria-label', zh ? '关闭' : 'Close');
@@ -32,18 +33,51 @@ function setLocale(chinese) {
   // Resolve the language before requesting either product screenshot.
   for (const link of all('.screen[data-img]')) {
     const image = link.querySelector('img') || new Image();
-    image.loading = 'lazy';
-    image.alt = link.closest('article').querySelector('h3').textContent;
+    image.loading = link.closest('article').hidden ? 'lazy' : 'eager';
+    image.alt = link.closest('article').querySelector('h2').textContent;
     image.src = 'assets/' + link.dataset.img + (zh ? '-zh' : '-en') + '.webp';
     link.href = image.src;
     if (!image.parentNode) link.prepend(image);
   }
   for (const link of all('[data-preview]')) {
-    const app = $('#' + link.dataset.preview + ' h3').textContent;
+    const app = $('#' + link.dataset.preview + ' h2').textContent;
     link.setAttribute('aria-label', zh ? '查看 ' + app + ' 界面' : 'Preview ' + app);
   }
   renderDevices();
 }
+
+// Keep incoming product links and the mobile picker on the same app.
+const picker = $('.app-picker');
+const appButtons = [...picker.querySelectorAll('button')];
+const compact = matchMedia('(max-width: 819px)');
+let activeApp = 'heybuds';
+
+function selectApp(id) {
+  activeApp = id;
+  picker.hidden = !compact.matches;
+  for (const button of appButtons) {
+    const app = document.getElementById(button.getAttribute('aria-controls'));
+    const selected = app.id === id;
+    app.hidden = compact.matches && !selected;
+    button.setAttribute('aria-pressed', String(selected));
+  }
+}
+function openLinkedApp() {
+  const id = location.hash.slice(1);
+  if (!appButtons.some(button => button.getAttribute('aria-controls') === id)) return;
+  selectApp(id);
+  if (compact.matches) picker.scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+for (const button of appButtons) {
+  button.onclick = () => {
+    selectApp(button.getAttribute('aria-controls'));
+    history.replaceState(null, '', '#' + activeApp);
+  };
+}
+compact.addEventListener('change', () => selectApp(activeApp));
+window.addEventListener('hashchange', openLinkedApp);
+selectApp(activeApp);
+openLinkedApp();
 
 function menu(open) {
   nav.classList.toggle('open', open);
@@ -73,7 +107,7 @@ if (dialog.showModal) {
       event.preventDefault();
       const id = link.dataset.preview;
       const app = $('#' + id);
-      const name = app.querySelector('h3').textContent;
+      const name = app.querySelector('h2').textContent;
       $('#preview-title').textContent = name;
       $('#preview-image').src = app.querySelector('.screen img').src;
       $('#preview-image').alt = name + (zh ? ' 界面示例' : ' interface preview');
