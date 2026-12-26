@@ -29,9 +29,14 @@ function setLocale(chinese) {
   $('[data-link=speaker]').href = project + '/blob/heyspeaker-v0.1-beta.1/README' + (zh ? '' : '_EN') + '.md';
   $('[data-link=helper]').href = project + '/blob/main/docs/ADAPT_DEVICE.md' + (zh ? '' : '#english');
   $('[data-link=apple]').href = 'https://support.apple.com/' + (zh ? 'zh-cn' : 'en-us') + '/102445';
-  for (const image of all('[data-img]')) {
-    image.src = 'assets/' + image.dataset.img + (zh ? '-zh' : '-en') + '.webp';
-    image.closest('a').href = image.src;
+  // Resolve the language before requesting either product screenshot.
+  for (const link of all('.screen[data-img]')) {
+    const image = link.querySelector('img') || new Image();
+    image.loading = 'lazy';
+    image.alt = link.closest('article').querySelector('h3').textContent;
+    image.src = 'assets/' + link.dataset.img + (zh ? '-zh' : '-en') + '.webp';
+    link.href = image.src;
+    if (!image.parentNode) link.prepend(image);
   }
   for (const link of all('[data-preview]')) {
     const app = $('#' + link.dataset.preview + ' h3').textContent;
