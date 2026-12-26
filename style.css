@@ -252,7 +252,7 @@ dialog::backdrop { background: #0a0c1285; backdrop-filter: blur(7px); }
   .long-name { display: inline; }
   .showcase { --space: 24px; padding-bottom: 40px; }
   article { display: flex; flex-direction: column; align-items: stretch; text-align: center; }
-  article + article:not([hidden]) { margin-top: 30px; }
+  article:not([hidden]) + article:not([hidden]) { margin-top: 30px; }
   .product { display: contents; }
   .identity { display: none; }
   .headline, :lang(zh) .headline { margin: 0 auto 20px; font-size: clamp(26px, 6.3vw, 38px); letter-spacing: -.035em; }
