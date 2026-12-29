@@ -7,7 +7,7 @@ const translations = [...all('[data-zh]')].map(node => [node, node.textContent])
 const langSwitch = $('#language');
 const nav = $('#navigation');
 const toggle = $('#toggle');
-const dialog = $('dialog');
+const dialog = $('dialog[aria-labelledby="preview-title"]');
 const query = $('#query');
 const results = $('#results');
 const more = $('#more');
@@ -149,6 +149,30 @@ if (dialog.showModal) {
   dialog.onclick = event => {
     if (event.target === dialog || event.target.closest('#close, #preview-app')) dialog.close();
   };
+}
+
+// The link remains a direct MP4 when dialogs or scripting are unavailable.
+const film = $('#film-dialog');
+const filmLink = $('#buds-film');
+if (film?.showModal && filmLink) {
+  const video = film.querySelector('video');
+  filmLink.setAttribute('aria-haspopup', 'dialog');
+  filmLink.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    film.showModal();
+    video.poster = 'assets/heybuds-poster.jpg';
+    video.src = filmLink.href;
+    video.play().catch(() => { /* Native controls remain available. */ });
+  });
+  film.addEventListener('click', event => {
+    if (event.target === film) film.close();
+  });
+  film.addEventListener('close', () => {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  });
 }
 
 // Keep edition and read-only notes from the release catalog alongside the model.

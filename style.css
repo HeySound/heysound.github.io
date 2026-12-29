@@ -78,6 +78,21 @@ article {
 .classic-download.selected > span:first-child, .classic-download:hover > span:first-child { color: #b53302; text-decoration-color: currentColor; }
 #heybuds .requirements { display: grid; }
 
+#buds-film {
+  width: fit-content; display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  font-size: 15px; font-weight: 550; color: #075dcc; margin: 10px 0 -8px;
+}
+#buds-film small { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--sub); }
+#buds-film:hover { color: #053d94; }
+#film-dialog { width: min(980px, 96vw, 148dvh); max-width: 96vw; padding: 0; overflow: auto; }
+#film-dialog .preview-bar, #film-dialog .preview-foot { padding: 10px 16px; }
+#film-dialog video { width: 100%; aspect-ratio: 16/9; display: block; background: #061335; }
+#film-dialog .preview-foot { line-height: 1.35; color: var(--sub); }
+#film-dialog .text-link { color: var(--ink); }
+@media (max-width: 810px) and (min-height: 501px), (max-width: 620px) {
+  #buds-film { margin: -10px auto 2px; }
+}
+
 /* Anchor the photo to the app, then fade it into the page behind the copy. */
 .stage {
   position: relative;
@@ -191,8 +206,8 @@ dialog { width: fit-content; padding: 16px 21px 20px; border-radius: 24px; borde
 dialog::backdrop { background: #0a0c1285; backdrop-filter: blur(7px); }
 .preview-bar, .preview-foot { justify-content: space-between; gap: 16px; }
 .preview-bar h3 { font-size: 22px; letter-spacing: -.02em; }
-#close { border-radius: 50%; width: 36px; height: 36px; display: grid; place-items: center; background: #e3e4e9; }
-#close svg { transform: rotate(45deg); }
+#close, #film-close { border-radius: 50%; width: 36px; height: 36px; display: grid; place-items: center; background: #e3e4e9; }
+#close svg, #film-close svg { transform: rotate(45deg); }
 #preview-image { display: block; width: auto; height: auto; max-width: min(81vw,530px); max-height: 72dvh; margin: 16px auto; border-radius: 18px; }
 .preview-foot a { font-size: 14px; }
 
